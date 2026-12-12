@@ -16,11 +16,14 @@ environment scripts, the repository layout, and a first draft of this report bas
   captured the environment, and ran the whole `quick` profile (133 runs, about 13.5 minutes).
 - The build script had to fall back from a fully static build to the `static-libstdc++` variant, because full static
   linking fails with CLion 2026's MinGW (found on my Project 2 and fixed before this run).
-- `<<Hand checks I did (pick at least 3 from docs/STUDENT_CHECKLIST.md, e.g. ran one point by hand and compared it with
-  the CSV; checked XOR bits/key = 1.23 x w; compared Mops/s with 1000 / mean latency; watched Task Manager during the
-  threads stage). Say what you saw.>>`
-- I read each results section, checked the numbers against `data/processed/tables.md`, and corrected the wording
-  where it did not match what I understood. `<<keep this line only if you did>>`
+- I did three checks by hand:
+  1. **One point run by hand:** `.\build\amf_bench.exe --mode space --filter xor --n 1000000 --w 8` gave 19,626 false
+     positives out of 5,000,000 negatives (FPR 0.0039252, theory 2^-8 = 0.00390625), 9.8402 bits per key and 0 false
+     negatives. This matches the XOR / 1,000,000 / w = 8 row in `data/processed/tables.md` (9.84 bits/key, FPR 3.91e-03).
+  2. **Bits per key with a calculator:** XOR at 1% uses w = 7 bits, 7 x 1.23 = 8.61 (table: 8.61); cuckoo at 1% uses
+     w = 10 bits at load 0.95, 10 / 0.95 = 10.53 (table: 10.53).
+  3. **Thread scaling watched live:** I ran the `threads` mode with 1, 2 and 4 threads on 10M keys and watched the CPU
+     graphs per logical processor: 1, then 2, then all 4 logical CPUs became busy, as expected.
 
 **Bugs found during development** (details in `docs/DEV_NOTES.md`): the correctness tests caught a cuckoo-filter
 indexing bug (inserts failing at 35% load), two Bloom bit-position bugs (FPR 2.2x and then 1.3x the model), and a
