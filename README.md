@@ -19,23 +19,25 @@ Nothing big is written to disk (all keys are generated in memory; the whole `dat
 
 ## What I actually ran (my results)
 
-> Fill this in after running (like Project 3). Keep it short and true.
-
-- **Machine:** `<<laptop model, CPU, RAM, Windows version — from data\env\environment.txt>>`
-- **Compiler:** `<<from data\env\compiler.txt>>`, flags and link variant from `data\env\compiler.txt`
-- **Profile:** `quick` (2 repetitions per point; 1M / 5M / 10M keys; 5M negatives; 5M queries per lookup point).
+- **Machine:** HP Laptop 17z-cp000, AMD Athlon Gold 3150U (2 cores / 4 threads, 2.4 GHz base), L2 512 KiB per core,
+  L3 4 MiB, about 10 GB RAM (DDR4 running at 2400 MT/s), Windows 11 Home build 22631. Details in `data/env/environment.txt`.
+- **Compiler:** GCC 15.2.0 (the MinGW bundled with CLion 2026.2.3). `scripts\build.ps1` fell back to the
+  `static-libstdc++` link variant (full `-static` does not link with this MinGW). Exact flags in `data/env/compiler.txt`.
+- **Profile:** `quick`: 2 repetitions per point, 133 benchmark runs, all exited normally. The whole run took about
+  13.5 minutes (2026-12-11, 20:55 to 21:09 local time).
 - **Commands (PowerShell, in the repo folder):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File scripts\build.ps1
   .\build\amf_tests.exe
   powershell -ExecutionPolicy Bypass -File scripts\capture_env.ps1
-  git add HYPOTHESES.md; git commit -m "Hypotheses before running"
   python scripts\run_experiments.py --profile quick
   python -X utf8 scripts\parse_results.py
   python -X utf8 scripts\analyze_plots.py
   ```
-- **Environment:** `<<plugged in? power plan? other apps closed?>>`
-- **Anything that went wrong and what I changed:** `<<...>>`
+- **Hypotheses:** written by me in `HYPOTHESES.md` and committed (2026-12-12 01:54 UTC) before the run started
+  (01:55 UTC).
+- **Environment:** laptop on AC power (battery at 100%), HP Recommended power plan, threads not pinned.
+  `<<say which apps were open during the run: Chrome, CLion and Claude were open when the environment was captured>>`
 
 ## One-time setup (Windows)
 

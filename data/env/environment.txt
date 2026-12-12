@@ -1,0 +1,118 @@
+﻿Captured: 2026-12-11T20:55:40
+
+===== Computer =====
+
+
+Manufacturer              : HP
+Model                     : HP Laptop 17z-cp000
+TotalPhysicalMemory       : 10607218688
+NumberOfLogicalProcessors : 4
+
+
+
+
+
+===== CPU =====
+
+
+Name                          : AMD Athlon Gold 3150U with Radeon Graphics     
+NumberOfCores                 : 2
+NumberOfLogicalProcessors     : 4
+MaxClockSpeed                 : 2400
+CurrentClockSpeed             : 2400
+L2CacheSize                   : 1024
+L3CacheSize                   : 4096
+VirtualizationFirmwareEnabled : True
+
+
+
+
+
+===== CPU caches (KB; Level 3=L1, 4=L2, 5=L3) =====
+
+Purpose    Level InstalledSize Associativity
+-------    ----- ------------- -------------
+L1 - Cache     3           192             7
+L2 - Cache     4          1024             7
+L3 - Cache     5          4096             8
+
+
+
+
+===== Memory modules =====
+
+Manufacturer        Capacity Speed ConfiguredClockSpeed
+------------        -------- ----- --------------------
+Hynix             4294967296  3200                 2400
+A-DATA Technology 8589934592  3200                 2400
+
+
+
+
+===== OS =====
+
+
+Caption            : Microsoft Windows 11 Home
+Version            : 10.0.22631
+BuildNumber        : 22631
+OSArchitecture     : 64-bit
+FreePhysicalMemory : 1775028
+
+
+
+
+
+===== Power plan =====
+Power Scheme GUID: 48684d4a-8524-4093-8a63-ea7132b79c1c  (HP Recommended)
+
+
+===== On battery or AC =====
+
+
+BatteryStatus            : 2
+EstimatedChargeRemaining : 100
+
+
+
+
+
+===== Free disk space =====
+
+DriveLetter FileSystem         Size SizeRemaining
+----------- ----------         ---- -------------
+          C NTFS       126704676864    8505094144
+
+
+
+
+===== Compiler =====
+g++ path: C:\Program Files\JetBrains\CLion 2026.2.3\bin\mingw\bin\g++.exe
+compiler: g++.exe (GCC) 15.2.0
+link variant: static-libstdc++
+flags: -O2 -std=c++17 -march=native -Wa,-muse-unaligned-vector-move -pthread -Wall -static-libgcc -static-libstdc++
+
+
+===== Python =====
+Python 3.12.10
+pandas 3.1.0 numpy 2.5.4 matplotlib 3.11.2
+
+
+===== Top CPU processes right now (background load) =====
+
+Name            CPU WorkingSet
+----            --- ----------
+chrome    460.96875  779730944
+claude    205.40625  520761344
+chrome   168.953125  297713664
+chrome      162.875  563109888
+clion64  143.671875 1324863488
+chrome   116.046875  101298176
+explorer  108.03125  281755648
+chrome    68.640625  393256960
+claude     61.78125  191221760
+chrome    44.546875   63602688
+claude    26.703125   35131392
+claude    24.390625   45359104
+
+
+

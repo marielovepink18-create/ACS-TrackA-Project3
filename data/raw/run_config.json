@@ -1,0 +1,82 @@
+{
+  "runs": [
+    {
+      "started": "2026-12-11T20:55:54",
+      "stages": [
+        "tests",
+        "space",
+        "fpw",
+        "lookup",
+        "dynamic",
+        "threads",
+        "pitfalls"
+      ],
+      "pin": false,
+      "seed_base": 0
+    }
+  ],
+  "profile": "quick",
+  "profile_params": {
+    "reps": 2,
+    "space_n": [
+      1000000.0,
+      5000000.0,
+      10000000.0
+    ],
+    "fpw_n": [
+      1000000.0,
+      10000000.0
+    ],
+    "lookup_n": [
+      100000.0,
+      1000000.0,
+      10000000.0
+    ],
+    "lookup_fpr_n": 10000000.0,
+    "dyn": [
+      [
+        "cuckoo",
+        1000000.0,
+        8
+      ],
+      [
+        "cuckoo",
+        1000000.0,
+        12
+      ],
+      [
+        "cuckoo",
+        1000000.0,
+        16
+      ],
+      [
+        "cuckoo",
+        10000000.0,
+        12
+      ],
+      [
+        "bloom",
+        1000000.0,
+        0
+      ],
+      [
+        "bloom",
+        10000000.0,
+        0
+      ]
+    ],
+    "thread_n": [
+      1000000.0,
+      10000000.0
+    ],
+    "pit_n": 5000000.0,
+    "neg": 5000000.0,
+    "queries": 5000000.0,
+    "lat": 1000000.0
+  },
+  "exe": "C:\\Users\\marie\\Downloads\\F26 Advanced Computer Systems\\ACS-TrackA-Project3\\build\\amf_bench.exe",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+}

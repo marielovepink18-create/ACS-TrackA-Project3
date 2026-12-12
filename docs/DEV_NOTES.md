@@ -52,3 +52,14 @@ the timer's own overhead (median of empty timer pairs) subtracted. The `pitfalls
 A second consequence: rdtscp + lfence serialize execution, so the latency pass measures *one lookup at a time*,
 while the throughput pass lets the CPU overlap several cache misses. Throughput is therefore higher than
 1 / mean latency (`overlap` column in `tables.md`).
+
+## 9. Found in the real run: the TSC on this laptop ticks in 10 ns steps
+On the Athlon Gold 3150U every latency value is a multiple of about 10.02 ns (24 ticks of the 2.395 GHz TSC), so
+single-lookup latencies are quantized to ~10 ns and the timer overhead (30 ns) is exactly 3 steps. A cached lookup
+of 20 ns is only "2 steps": below ~100 ns, latency differences of one step (10 ns) are not meaningful. The
+`steady_clock` alternative is worse: 100 ns steps, and 9% of lookups read as 0 ns (pitfalls stage).
+
+## 10. Found in the real run: 1-thread baseline at 1M keys is noisy
+In the `threads` stage at 1M keys a whole run takes only ~0.1-0.3 s, and the two 1-thread repetitions differ a lot
+(cuckoo 39.9 vs 24.1 Mops/s). Because speedup divides by this baseline, the 1M speedups (up to 4.4x on 4 logical
+CPUs, i.e. "better than ideal") are not reliable. The 10M runs are long and consistent (repetitions within ~5%).
