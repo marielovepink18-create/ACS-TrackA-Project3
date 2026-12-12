@@ -31,7 +31,7 @@ dead-code-elimination artifact that reported an impossible throughput. All were 
 | Item | Value |
 |---|---|
 | Machine | HP Laptop 17z-cp000, AMD Athlon Gold 3150U (Zen, 2 cores / 4 threads, 2.4 GHz base), L2 512 KiB per core, L3 4 MiB shared, about 10 GB DDR4 at 2400 MT/s |
-| OS / power | Windows 11 Home build 22631; HP Recommended power plan; on AC power (battery 100%) |
+| OS / power | Windows 11 Home build 22631; HP Recommended power plan; on AC power (battery 100%); Chrome and CLion open during the run |
 | Compiler / flags | GCC 15.2.0 (CLion 2026.2.3 MinGW); `-O2 -std=c++17 -march=native -Wa,-muse-unaligned-vector-move -pthread -static-libgcc -static-libstdc++` |
 | SMT / pinning | SMT on (4 logical CPUs); threads not pinned (Windows scheduler chooses) |
 | Frequency | not fixed (Windows gives no user control of the governor); TSC measured at 2.395 GHz |
@@ -201,7 +201,8 @@ each run lasts only ~0.05-0.3 s and the two 1-thread repetitions differ by up to
 
 ## 5. Limitations
 - 2 repetitions per point (`quick` profile); several 1M-key lookup and thread results have large spreads.
-- Laptop without fixed frequency; other apps `<<were / were not>>` open during the run.
+- Laptop without fixed frequency; Chrome and CLion were open during the run, so background activity adds some noise
+  (likely part of the large run-to-run spread in the short 1M-key lookup and thread runs).
 - No hardware performance counters on Windows, so the cache explanations are inferred from the size sweep and
   from cache-line counts, not measured.
 - Latency resolution is 10 ns (TSC step on this CPU); 30 ns timer overhead subtracted.

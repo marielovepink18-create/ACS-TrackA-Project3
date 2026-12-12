@@ -37,7 +37,7 @@ Nothing big is written to disk (all keys are generated in memory; the whole `dat
 - **Hypotheses:** written by me in `HYPOTHESES.md` and committed (2026-12-12 01:54 UTC) before the run started
   (01:55 UTC).
 - **Environment:** laptop on AC power (battery at 100%), HP Recommended power plan, threads not pinned.
-  `<<say which apps were open during the run: Chrome, CLion and Claude were open when the environment was captured>>`
+  Chrome and CLion were open during the run (not closed), which adds some background noise.
 
 ## One-time setup (Windows)
 
